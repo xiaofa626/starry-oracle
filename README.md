@@ -50,7 +50,7 @@ pnpm install
 | 变量 | 说明 |
 |---|---|
 | `VITE_ANTHROPIC_TARGET` | Anthropic 兼容网关完整端点（**AI 对话必需**） |
-| `VITE_ANTHROPIC_MODEL` | 模型 id（默认 `claude-3-5-sonnet-latest`） |
+| `VITE_ANTHROPIC_MODEL` | 模型 id（填你的网关模型名，留空用内置默认） |
 | `VITE_CONTRACT_ADDRESS` | MonadCardNFT 合约地址（启用链上铸造） |
 | `ALIYUN_TTS_KEY` / `ALIYUN_TTS_WS_ID` | 阿里云百炼 TTS 凭证（启用语音朗读） |
 

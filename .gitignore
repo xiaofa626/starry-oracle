@@ -20,7 +20,6 @@ certs/
 # Local tooling / downloaded binaries
 .tools/
 .omc/
-.claude/settings.local.json
 
 # Editor / IDE
 .vscode/*

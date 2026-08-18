@@ -4,10 +4,11 @@ import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
 import { TAROT_TOOLS } from "./tools";
 
 // 模型与网关均可通过 Vite env 覆盖：VITE_ANTHROPIC_MODEL / VITE_ANTHROPIC_TARGET。
-// 未配置时使用通用占位默认值（AI 对话需自行填写真实网关地址才能工作）。
+// 未配置时使用通用占位默认值（AI 对话需自行填写真实网关地址才能工作；
+// 该占位 id 不在模型目录时，会自动回退到目录里的任意模型）。
 export const DEFAULT_MODEL_ID =
   (import.meta.env.VITE_ANTHROPIC_MODEL as string | undefined)?.trim() ||
-  "claude-3-5-sonnet-latest";
+  "sonnet";
 export const DEFAULT_BASE_URL =
   (import.meta.env.VITE_ANTHROPIC_TARGET as string | undefined)?.trim() ||
   "https://your-anthropic-gateway.example.com/anthropic";
@@ -53,8 +54,8 @@ export function createTarotAgent(opts: TarotAgentOptions): Agent {
   models.setProvider(anthropicProvider());
 
   // 从目录取一个基准 anthropic 模型,再把 id/name 换成用户选择的,避免 id 不在目录时取不到
-  const base =
-    models.getModel("anthropic", DEFAULT_MODEL_ID) ?? models.getModel("anthropic", "claude-3-5-sonnet-latest");
+  const anthropicModels = models.getModels("anthropic");
+  const base = models.getModel("anthropic", DEFAULT_MODEL_ID) ?? anthropicModels[0];
   if (!base) throw new Error("未能加载 Anthropic 模型目录");
   const modelId = opts.modelId?.trim() || DEFAULT_MODEL_ID;
   const baseUrl = resolveBaseUrl(opts.baseUrl);

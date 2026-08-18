@@ -5,10 +5,11 @@ import { TAROT_TOOLS } from "../tools";
 import { confirmToolCall } from "../ui/tool-confirm";
 
 // 模型与网关均可通过 Vite env 覆盖：VITE_ANTHROPIC_MODEL / VITE_ANTHROPIC_TARGET。
-// 未配置时使用通用占位默认值（AI 对话需自行填写真实网关地址才能工作）。
+// 未配置时使用通用占位默认值（AI 对话需自行填写真实网关地址才能工作；
+// 该占位 id 不在模型目录时，会自动回退到目录里的任意模型）。
 export const DEFAULT_MODEL_ID =
   (import.meta.env.VITE_ANTHROPIC_MODEL as string | undefined)?.trim() ||
-  "claude-3-5-sonnet-latest";
+  "sonnet";
 export const DEFAULT_BASE_URL =
   (import.meta.env.VITE_ANTHROPIC_TARGET as string | undefined)?.trim() ||
   "https://your-anthropic-gateway.example.com/anthropic";
@@ -71,11 +72,10 @@ export function createTarotAgent(opts: TarotAgentOptions): Agent {
   // base 仅用于继承默认的请求参数(上下文窗口、能力标记等),具体用哪个不重要,
   // 因此按优先级回退:用户选的 id → 常见 sonnet → 目录里任意一个 anthropic 模型。
   const anthropicModels = models.getModels("anthropic");
+  // 基准模板只需继承默认请求参数（上下文窗口、能力标记等），id/name 随后会被替换；
+  // 占位 id 不在目录时，直接回退到目录里任意一个模型。
   const base =
-    models.getModel("anthropic", DEFAULT_MODEL_ID) ??
-    models.getModel("anthropic", "claude-3-5-sonnet-latest") ??
-    models.getModel("anthropic", "claude-sonnet-4-5") ??
-    anthropicModels[0];
+    models.getModel("anthropic", DEFAULT_MODEL_ID) ?? anthropicModels[0];
   if (!base) throw new Error("未能加载 Anthropic 模型目录");
   const modelId = opts.modelId?.trim() || DEFAULT_MODEL_ID;
   const baseUrl = resolveBaseUrl(opts.baseUrl);
