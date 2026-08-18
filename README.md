@@ -24,7 +24,9 @@
 
 ## 🎬 Demo 演示
 
-<!-- TODO: B 站投稿后填入视频链接 -->
+> 我用 AI 做了个会说话的塔罗占卜，开口即占，还能把结果铸成 NFT 链上收藏 | GOAI 开源大赛 Demo
+
+▶️ **[B 站观看完整 Demo](https://www.bilibili.com/video/BV1aAbd6SEYB/)**
 
 ## 🛠️ 技术栈
 
