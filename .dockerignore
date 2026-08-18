@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.git/
+.omc/
+*.local
+.vscode/
+.idea/
+*.suo
+.DS_Store
+Thumbs.db
+*.log
+# Secrets — 不要打进镜像
+.env
+.env.*
+certs/
+*.pem
+*.key
